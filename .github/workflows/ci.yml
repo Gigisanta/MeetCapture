@@ -10,7 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15]
+        # macos-14 se retiró el 02/11/2026 (jobs fallan con «configuration not supported»).
+        os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
@@ -50,7 +51,7 @@ jobs:
         run: scripts/version.sh --check
 
       - name: Upload artifact
-        if: matrix.os == 'macos-14'
+        if: matrix.os == 'macos-15'
         uses: actions/upload-artifact@v7
         with:
           name: MeetCapture.app

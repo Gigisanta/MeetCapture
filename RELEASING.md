@@ -236,9 +236,9 @@ evidence is accepted; no merge, tag, release or installation is implied.
    run for functionality. Do not reuse the legacy duration-based self-test.
 
 4. Open a pull request and review the actual reports and diffs. The current CI
-   matrix builds on macOS 14 and 15 and uploads the staging bundle from macOS
-   14. It does not currently prove the real capture/import contract or
-   hardware behavior.
+   matrix builds on macOS 15 and 26 (GitHub retired the macOS 14 image) and
+   uploads the staging bundle from macOS 15. It does not currently prove the
+   real capture/import contract or hardware behavior.
 
 5. After the reviewed changes have been merged and the evidence above is
    accepted, tag the exact reviewed commit and publish its source release.
