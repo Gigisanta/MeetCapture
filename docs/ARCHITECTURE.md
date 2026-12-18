@@ -355,8 +355,8 @@ FluidAudio is linked statically by SwiftPM. No model is bundled; see
 | Real import/capture pipeline | `qa/capture-selftest.sh` with `MEETCAPTURE_REAL_CHECK=import|capture`, required `MEETCAPTURE_TEST_OUTPUT_DIR`, `MEETCAPTURE_CHECK_INPUT` WAV, and `MEETCAPTURE_CHECK_REPORT` JSON | import covers two imports plus one re-transcription; capture covers AppState, AV/Core Audio, `afplay`, the channel split, and Parakeet; the wrapper validates reference/WER |
 | Real UI behavior | `MEETCAPTURE_REAL_CHECK=ui` with the same required fresh output, input WAV, and JSON report | real `AppState` and `PopoverContent` with `allowsSettings:false`, isolated history, manual import/re-transcription, search matches/non-matches and recovery through CUA; no Settings, normal startup or PASS emission |
 
-CI (`.github/workflows/ci.yml`) runs the Swift build and tests on macOS 14
-and 15, builds and signs the bundle, runs the smoke and version checks, and on
+CI (`.github/workflows/ci.yml`) runs the Swift build and tests on macOS 15
+and 26, builds and signs the bundle, runs the smoke and version checks, and on
 Ubuntu runs shellcheck, Python compile, both summary test
 scripts, the landing lint and a hygiene pass. These jobs do not establish the
 real capture/import contract, real UI behavior, or a WER result.
