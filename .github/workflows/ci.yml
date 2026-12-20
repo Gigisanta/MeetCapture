@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# Un push nuevo cancela la corrida vieja de la misma rama o PR.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     strategy:
